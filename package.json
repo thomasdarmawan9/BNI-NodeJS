@@ -8,8 +8,11 @@
     "start": "npm --prefix sesi-25 start",
     "start:25": "npm --prefix sesi-25 start",
     "start:26": "npm --prefix sesi-26 start",
-    "demo": "npm --prefix sesi-25 run demo && npm --prefix sesi-26 run demo",
-    "test": "npm --prefix sesi-25 test && npm --prefix sesi-26 test",
+    "start:27": "npm --prefix sesi-27 start",
+    "start:28": "npm --prefix sesi-28 start",
+    "setup": "npm --prefix sesi-27 ci --ignore-scripts && npm --prefix sesi-28 ci --ignore-scripts",
+    "demo": "npm --prefix sesi-25 run demo && npm --prefix sesi-26 run demo && npm --prefix sesi-27 run demo && npm --prefix sesi-28 run demo",
+    "test": "npm --prefix sesi-25 test && npm --prefix sesi-26 test && npm --prefix sesi-27 test && npm --prefix sesi-28 test",
     "check": "node scripts/check-syntax.cjs"
   }
 }

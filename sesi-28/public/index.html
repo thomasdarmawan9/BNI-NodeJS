@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sesi 28 · Middleware &amp; Request Handling</title>
+  <link rel="stylesheet" href="/assets/app.css"><script src="/assets/form.js" defer></script>
+</head>
+<body><main>
+  <p class="eyebrow">BNI NodeJS · Sesi 28</p>
+  <h1>Middleware &amp; Request Handling</h1>
+  <p>Coba validasi transfer melalui form. Ini simulasi: tidak ada saldo yang dipindahkan.</p>
+  <form id="transfer" action="/api/transfers" method="post">
+    <label>Rekening tujuan (10 digit)<input name="to" value="1234567890" required maxlength="10" pattern="[0-9]{10}"></label>
+    <label>Nominal Rupiah<input name="amount" value="250000" type="number" min="1" step="1" required></label>
+    <label>Catatan opsional<input name="note" maxlength="100" placeholder="Latihan middleware"></label>
+    <button type="submit">Kirim simulasi</button>
+  </form>
+  <noscript>Aktifkan JavaScript untuk mengirim header channel pada contoh ini.</noscript>
+  <p>Saldo sumber simulasi Rp1.000.000. Tujuan 1234567891 diblokir.</p>
+  <h2>Hasil server</h2><pre id="result" aria-live="polite">Belum ada request.</pre>
+  <h2>Contoh lain</h2>
+  <ul><li><a href="/examples/flow">Urutan middleware</a></li>
+  <li><a href="/api/transactions?sort=amount&amp;size=2">Query sort dan pagination</a></li>
+  <li><a href="/examples/skip-route/0">next('route')</a></li>
+  <li><a href="/examples/errors/async">Error async terpusat (503)</a></li></ul>
+</main></body></html>

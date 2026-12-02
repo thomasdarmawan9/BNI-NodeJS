@@ -1,0 +1,6 @@
+:root { font-family: system-ui, sans-serif; background: #f4f6f8; color: #172b3a; line-height: 1.6; }
+main { max-width: 800px; margin: auto; padding: 2rem 1.25rem; } h1 { line-height: 1.2; }
+.eyebrow { color: #006579; font-weight: 600; } label { display: block; margin: 1rem 0; }
+input { display: block; box-sizing: border-box; width: 100%; max-width: 32rem; padding: .75rem; font: inherit; border: 1px solid #9bafb9; border-radius: .3rem; }
+button { background: #006579; color: white; border: 0; padding: .8rem 1.3rem; border-radius: .3rem; font: inherit; cursor: pointer; }
+button:disabled { opacity: .6; cursor: wait; } pre { background: #e5ecef; padding: 1rem; overflow: auto; } a { color: #006579; }

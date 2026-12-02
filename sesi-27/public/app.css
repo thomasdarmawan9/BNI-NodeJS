@@ -1,0 +1,9 @@
+:root { font-family: system-ui, sans-serif; color: #172b3a; background: #f4f6f8; line-height: 1.6; }
+body { margin: 0; }
+header, main, footer { padding: 1.5rem max(1.25rem, calc((100vw - 1000px) / 2)); }
+header { background: #07394b; display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; }
+header a { color: white; text-decoration: none; } nav { display: flex; gap: 1.5rem; }
+main { min-height: 65vh; } h1 { line-height: 1.2; } a { color: #006579; }
+.eyebrow { color: #8b4900; font-weight: 600; } .table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; background: white; } th, td { padding: .8rem; text-align: left; border-bottom: 1px solid #dce3e8; }
+footer { font-size: .9rem; color: #526773; } code { background: #e6edf0; padding: .15rem .3rem; }

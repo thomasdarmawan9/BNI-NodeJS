@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
+      - name: Install lesson dependencies
+        run: npm run setup
       - name: Syntax
         run: npm run check
       - name: Tests

@@ -1,0 +1,17 @@
+<%- include('../partials/head') %>
+<h1><%= title %></h1>
+<p>Nomor rekening sudah di-mask oleh service sebelum diteruskan ke template.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Rekening</th><th>Nama</th><th>Jenis</th><th>Status</th><th>Saldo</th></tr></thead>
+  <tbody>
+  <% for (const account of accounts) { %>
+    <tr>
+      <td><a href="/api/accounts/<%= account.id %>"><%= account.id %></a></td>
+      <td><%= account.maskedNo %></td><td><%= account.holderName %></td>
+      <td><%= account.type %></td><td><%= account.status %></td>
+      <td><%= account.balance === null ? 'Dibatasi' : formatRupiah(account.balance) %></td>
+    </tr>
+  <% } %>
+  </tbody>
+</table></div>
+<%- include('../partials/foot') %>

@@ -1,0 +1,20 @@
+{
+  "name": "bni-sesi-27-express-routing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Praktik PPT sesi 27: Express 5, routing modular, static dan EJS",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "demo": "node examples/demo.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ejs": "7.0.2",
+    "express": "5.3.0"
+  }
+}

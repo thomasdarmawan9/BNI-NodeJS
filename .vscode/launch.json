@@ -20,6 +20,26 @@
       "runtimeArgs": ["--env-file-if-exists=.env"],
       "console": "integratedTerminal",
       "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Sesi 27 - Express Routing dan EJS",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-27/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-27",
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Sesi 28 - Express Middleware",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-28/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-28",
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
     }
   ]
 }
