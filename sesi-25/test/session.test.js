@@ -98,7 +98,7 @@ test('event loop mempertahankan A B C D E dan immediate sebelum timer di I/O', (
   ]);
   assert.ok(lines.indexOf('I/O: immediate') < lines.indexOf('I/O: timer'));
 });
-test('prioritas nextTick berbeda di CJS dan top-level ESM', () => {
+test('prioritas nextTick di CJS dan ESM setelah top-level await', () => {
   assert.deepEqual(run('examples/03-nexttick.cjs'), [
     'CJS: sync', 'CJS: nextTick', 'CJS: promise', 'CJS: microtask',
   ]);

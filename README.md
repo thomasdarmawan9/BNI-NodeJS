@@ -60,7 +60,7 @@ Folder sesi 27–36 ditambahkan ketika implementasinya dibuat. Judul dalam tabel
 
 ## Penyesuaian terhadap PPT
 
-PPT menyebut Node.js 26 LTS pada prasyarat, sedangkan contoh `engines` sesi 25 memakai `>=24`. Kode memakai API yang tersedia mulai Node.js 24 dan telah dijalankan lokal pada **Node.js v24.21.0 / npm 11.19.0 / Windows**. Node.js 26 juga dicantumkan pada matriks CI; status kelulusannya dilihat dari hasil Actions, bukan diasumsikan dari tes lokal.
+PPT menyebut Node.js 26 LTS pada prasyarat, sedangkan contoh `engines` sesi 25 memakai `>=24`. Kode memakai API yang tersedia mulai Node.js 24 dan telah dijalankan lokal di **Windows pada Node.js v24.21.0 dan v26.14.0**; perintah npm diuji dengan npm 11.19.0. Kedua versi juga dicantumkan pada matriks CI Windows/Linux; status kelulusannya dilihat dari hasil Actions, bukan diasumsikan dari tes lokal.
 
 Potongan PPT dilengkapi dengan import, konfigurasi, fixture, pemanggilan fungsi, penanganan error, dan cleanup agar bisa dijalankan. `validateAmount`, formatter Rupiah, kode penolakan, pola event, route `/logs`, format error, serta pipeline total mutasi mengikuti konsep PPT. Pemetaan nomor slide, file, perintah, dan hasil tersedia di README setiap sesi.
 

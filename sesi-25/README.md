@@ -44,7 +44,7 @@ Slide pembuka, agenda, pemisah bab, referensi dan penutup tidak memerlukan progr
 ## Urutan praktik dan hasil
 
 1. **Runtime.** Lihat versi Node, V8, libuv, memory dan platform. Enam job `pbkdf2` async menunjukkan main thread tetap lanjut. Urutan job bergantung scheduler. Parameter hashing di sini hanya beban demo.
-2. **Event loop.** Output yang difilter untuk A–E selalu `A → B → C → D → E`. Callback I/O juga mencetak `I/O: immediate` sebelum `I/O: timer`; posisinya terhadap A–E tidak dijadikan janji. Di CJS, nextTick mendahului Promise; di top-level ESM, Promise dan queueMicrotask mendahului nextTick. Contoh sengaja dipisah ekstensi agar perbedaan konteks terlihat.
+2. **Event loop.** Output yang difilter untuk A–E selalu `A → B → C → D → E`. Callback I/O juga mencetak `I/O: immediate` sebelum `I/O: timer`; posisinya terhadap A–E tidak dijadikan janji. Di CJS, nextTick mendahului Promise. Demo ESM memakai `await Promise.resolve()` pada top-level agar kode penjadwalan berjalan di konteks microtask: Promise dan queueMicrotask kemudian mendahului nextTick. Contoh sengaja dipisah ekstensi agar perbedaan konteks terlihat.
 3. **Blocking.** Timer tidak sempat berjalan selama loop sinkron. Versi batch memakai `await setImmediate()` untuk memberi giliran event loop. Jumlah tick/durasi adalah pengamatan, bukan benchmark atau angka tetap.
 4. **Module.** Dua `require` mendapatkan object yang sama; ESM counter mencetak `1`, property counter CJS tetap `0`, sedangkan getter CJS mencetak `1`. Ini memperjelas bahwa snapshot berasal dari desain object export contoh PPT; CJS tetap bisa mengekspor state yang berubah. Konversi minor unit ada sebagai contoh named export; service transfer tetap memakai integer Rupiah.
 5. **Async.** Callback menangani error baca dan parse JSON. Chain mengembalikan value ke langkah berikutnya. Contoh menunjukkan `all`, `allSettled`, `race`, `any`, serta loop yang benar-benar menunggu. Semua Promise contoh ditangani, termasuk saat mendemonstrasikan forEach yang langsung lanjut.
@@ -52,6 +52,8 @@ Slide pembuka, agenda, pemisah bab, referensi dan penutup tidak memerlukan progr
 7. **Events.** `emit()` menjalankan listener sinkron sesuai urutan. `once` dilepas otomatis, `off` memakai reference function yang sama. `captureRejections` meneruskan kegagalan listener async ke listener `error`. `emit()` tetap tidak menunggu listener async selesai.
 
 ## Hasil simulasi transfer
+
+**Catatan hasil verifikasi slide 17:** pada CI Windows dengan Node.js 26.14.0, file `.mjs` pendek tanpa top-level await teramati menjalankan nextTick sebelum Promise, berbeda dari generalisasi pada PPT dan hasil Node.js 24. Karena itu demo membuat konteks microtask eksplisit dengan top-level await, alih-alih mengasumsikan urutan hanya dari ekstensi file. Urutan dependency aplikasi sebaiknya dinyatakan lewat `await` atau Promise chain.
 
 Dengan konfigurasi default:
 
@@ -71,7 +73,7 @@ Service ini memvalidasi nominal dan menerbitkan event; tidak menyimpan saldo ata
 
 ## Pengujian
 
-`npm test` menjalankan **13 pengujian** untuk batas nominal, konfigurasi, masking, event success/rejected, payload rusak, rejection listener async, error callback, urutan event loop, CJS/ESM, dan timeout. Test urutan dijalankan sebagai process terpisah agar konteks top-level CJS/ESM sesuai demo.
+`npm test` menjalankan **13 pengujian** untuk batas nominal, konfigurasi, masking, event success/rejected, payload rusak, rejection listener async, error callback, urutan event loop, CJS/ESM, dan timeout. Test urutan dijalankan sebagai process terpisah agar konteks CJS dan ESM dengan top-level await sesuai demo.
 
 ## Referensi API
 
