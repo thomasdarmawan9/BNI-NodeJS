@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sesi 25 - Simulasi Transfer",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-25/src/app.js",
+      "cwd": "${workspaceFolder}/sesi-25",
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Sesi 26 - HTTP Server",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-26/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-26",
+      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

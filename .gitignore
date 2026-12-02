@@ -1,0 +1,7 @@
+node_modules/
+.env
+coverage/
+sesi-25/output/
+sesi-26/output/
+sesi-26/data/
+*.tmp
