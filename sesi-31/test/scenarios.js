@@ -76,6 +76,7 @@ export async function exercise(repo) {
       "/api/accounts/1/transactions?from=2026-03-01&to=2026-03-31&pageSize=50",
     );
     assert.equal(ts.total, 4);
+    assert.ok(ts.data.every(t=>t.accountId===1),'accountId mutasi harus number sesuai kontrak');
     assert.deepEqual(
       ts.data.map((t) => t.refNo),
       ["REF-SIM-000096", "REF-SIM-000104", "REF-SIM-000110", "REF-SIM-000112"],

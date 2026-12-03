@@ -6,6 +6,7 @@ import { cents, money, jakartaTime } from "../fixture.js";
 const numeric = new Set([
   "id",
   "customerId",
+  "accountId",
   "branchId",
   "sellerId",
   "stock",
