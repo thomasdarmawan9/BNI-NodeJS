@@ -1,0 +1,1294 @@
+openapi: 3.0.3
+info:
+  title: BNI Sesi 34 — JWT Authentication & Secure API
+  version: 1.0.0
+  description: Login, JWT HS256, tiga role dan ownership; gunakan akun lab sesuai README.
+servers:
+  - url: /
+tags:
+  - name: Branches
+  - name: Customers
+  - name: Accounts
+  - name: Transfers
+  - name: Reports
+  - name: Authentication
+  - name: Users
+paths:
+  /api/branches:
+    get:
+      tags:
+        - Branches
+      summary: GET /api/branches
+      parameters: []
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Branch"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/customers:
+    get:
+      tags:
+        - Customers
+      summary: GET /api/customers
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: segment
+          schema:
+            type: string
+            enum:
+              - UMKM
+              - INDIVIDU
+              - KORPORASI
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CustomersPage"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    post:
+      tags:
+        - Customers
+      summary: POST /api/customers
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerInput"
+      responses:
+        "201":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/customers/{id}:
+    get:
+      tags:
+        - Customers
+      summary: GET /api/customers/{id}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      tags:
+        - Customers
+      summary: PUT /api/customers/{id}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerInput"
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - Customers
+      summary: DELETE /api/customers/{id}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "204":
+          description: Dihapus
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/customers/{id}/accounts:
+    get:
+      tags:
+        - Customers
+      summary: GET /api/customers/{id}/accounts
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Account"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/accounts/{id}:
+    get:
+      tags:
+        - Accounts
+      summary: GET /api/accounts/{id}
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Account"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/accounts/{id}/transactions:
+    get:
+      tags:
+        - Accounts
+      summary: GET /api/accounts/{id}/transactions
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+        - in: query
+          name: from
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: to
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: category
+          schema:
+            type: string
+            enum:
+              - TUNAI
+              - TRANSFER
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionsPage"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/transfers:
+    post:
+      tags:
+        - Transfers
+      summary: POST /api/transfers
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TransferInput"
+      responses:
+        "201":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transfer"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/reports/branch-balances:
+    get:
+      tags:
+        - Reports
+      summary: GET /api/reports/branch-balances
+      parameters: []
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BranchBalance"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /api/reports/cashflow:
+    get:
+      tags:
+        - Reports
+      summary: GET /api/reports/cashflow
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: to
+          schema:
+            type: string
+            format: date
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cashflow"
+        "400":
+          description: Kesalahan 400
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "401":
+          description: Token diperlukan atau invalid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "403":
+          description: FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          description: Kesalahan 404
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "409":
+          description: Kesalahan 409
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Kesalahan 500
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /auth/register:
+    post:
+      tags:
+        - Authentication
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Register"
+      responses:
+        "201":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: &a1
+                    type: integer
+                    minimum: 1
+                  username: &a2
+                    type: string
+                required:
+                  - id
+                  - username
+                additionalProperties: false
+        "400":
+          description: Input tidak valid
+        "401":
+          description: INVALID_CREDENTIALS
+        "409":
+          description: Username duplikat
+        "429":
+          description: RATE_LIMITED
+  /auth/login:
+    post:
+      tags:
+        - Authentication
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Login"
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessToken"
+        "400":
+          description: Input tidak valid
+        "401":
+          description: INVALID_CREDENTIALS
+        "409":
+          description: Username duplikat
+        "429":
+          description: RATE_LIMITED
+  /api/me:
+    get:
+      tags:
+        - Authentication
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: *a1
+                  username: *a2
+                  role: *a2
+                  customerId:
+                    type: integer
+                    nullable: true
+                required:
+                  - id
+                  - username
+                  - role
+                  - customerId
+                additionalProperties: false
+        "401":
+          description: Unauthorized
+  /api/users:
+    get:
+      tags:
+        - Users
+      summary: Hanya ADMIN, hasil tanpa password/hash
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+  /api/users/{id}:
+    put:
+      tags:
+        - Users
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: *a1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: Input atau link tidak valid
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not found
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field:
+                    type: string
+                  issue:
+                    type: string
+                required:
+                  - field
+                  - issue
+                additionalProperties: false
+          required:
+            - code
+            - message
+          additionalProperties: false
+        requestId:
+          type: string
+          format: uuid
+      required:
+        - error
+      additionalProperties: false
+    Branch:
+      type: object
+      properties:
+        id:
+          type: integer
+        code:
+          type: string
+        name:
+          type: string
+      required:
+        - id
+        - code
+        - name
+      additionalProperties: false
+    CustomerInput:
+      type: object
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          nullable: true
+        segment:
+          type: string
+          enum:
+            - UMKM
+            - INDIVIDU
+            - KORPORASI
+        branchId:
+          type: integer
+      required:
+        - fullName
+        - email
+        - phone
+        - segment
+        - branchId
+      additionalProperties: false
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+        cifNo:
+          type: string
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+          nullable: true
+        segment:
+          type: string
+        branchId:
+          type: integer
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - cifNo
+        - fullName
+        - email
+        - phone
+        - segment
+        - branchId
+        - createdAt
+      additionalProperties: false
+    Account:
+      type: object
+      properties:
+        id:
+          type: integer
+        customerId:
+          type: integer
+        accountNo:
+          type: string
+        branchId:
+          type: integer
+        status:
+          type: string
+          enum:
+            - AKTIF
+            - DIBLOKIR
+            - DITUTUP
+        balance:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+      required:
+        - id
+        - customerId
+        - accountNo
+        - branchId
+        - status
+        - balance
+      additionalProperties: false
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        accountId:
+          type: integer
+        txnType:
+          type: string
+        category:
+          type: string
+        amount:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+        txnAt:
+          type: string
+          format: date-time
+        description:
+          type: string
+          nullable: true
+        refNo:
+          type: string
+      required:
+        - id
+        - accountId
+        - txnType
+        - category
+        - amount
+        - txnAt
+        - description
+        - refNo
+      additionalProperties: false
+    TransferInput:
+      type: object
+      properties:
+        fromAccountId:
+          type: integer
+        toAccountId:
+          type: integer
+        amount:
+          type: string
+          pattern: ^\d{1,13}(\.\d{1,2})?$
+        description:
+          type: string
+      required:
+        - fromAccountId
+        - toAccountId
+        - amount
+      additionalProperties: false
+    Transfer:
+      type: object
+      properties:
+        fromAccountId:
+          type: integer
+        toAccountId:
+          type: integer
+        amount:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+        description:
+          type: string
+        refNo:
+          type: string
+        txnAt:
+          type: string
+          format: date-time
+      required:
+        - fromAccountId
+        - toAccountId
+        - amount
+        - refNo
+        - txnAt
+      additionalProperties: false
+    ProductInput:
+      type: object
+      properties:
+        sellerId:
+          type: integer
+        sku:
+          type: string
+        productName:
+          type: string
+        price:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+        stock:
+          type: integer
+      required:
+        - sellerId
+        - sku
+        - productName
+        - price
+        - stock
+      additionalProperties: false
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        sellerId:
+          type: integer
+        sku:
+          type: string
+        productName:
+          type: string
+        price:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+        stock:
+          type: integer
+      required:
+        - id
+        - sellerId
+        - sku
+        - productName
+        - price
+        - stock
+      additionalProperties: false
+    BranchBalance:
+      type: object
+      properties:
+        branchId:
+          type: integer
+        branchName:
+          type: string
+        balance:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+      required:
+        - branchId
+        - branchName
+        - balance
+      additionalProperties: false
+    Cashflow:
+      type: object
+      properties:
+        totalIn:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+        totalOut:
+          type: string
+          pattern: ^\d+\.\d{2}$
+          example: "250000.00"
+      required:
+        - totalIn
+        - totalOut
+      additionalProperties: false
+    CustomersPage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Customer"
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+      required:
+        - data
+        - page
+        - pageSize
+        - total
+      additionalProperties: false
+    TransactionsPage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Transaction"
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+      required:
+        - data
+        - page
+        - pageSize
+        - total
+      additionalProperties: false
+    ProductsPage:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Product"
+        page:
+          type: integer
+        pageSize:
+          type: integer
+        total:
+          type: integer
+      required:
+        - data
+        - page
+        - pageSize
+        - total
+      additionalProperties: false
+    Register:
+      type: object
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 60
+        password:
+          type: string
+          minLength: 15
+          description: Maksimal 72 byte UTF-8; tidak dipotong
+      required:
+        - username
+        - password
+      additionalProperties: false
+    Login:
+      type: object
+      properties:
+        username: *a2
+        password: *a2
+      required:
+        - username
+        - password
+      additionalProperties: false
+    AccessToken:
+      type: object
+      properties:
+        accessToken: *a2
+        expiresIn:
+          type: integer
+          example: 900
+      required:
+        - accessToken
+        - expiresIn
+      additionalProperties: false
+    User:
+      type: object
+      properties:
+        id: *a1
+        username: *a2
+        role:
+          type: string
+          enum:
+            - ADMIN
+            - TELLER
+            - CUSTOMER
+        customerId:
+          type: integer
+          nullable: true
+        isActive:
+          type: integer
+          enum:
+            - 0
+            - 1
+      required:
+        - id
+        - username
+        - role
+        - customerId
+        - isActive
+      additionalProperties: false
+    UserUpdate:
+      type: object
+      properties:
+        role:
+          type: string
+          enum:
+            - ADMIN
+            - TELLER
+            - CUSTOMER
+        customerId:
+          type: integer
+          minimum: 1
+          nullable: true
+        isActive:
+          type: integer
+          enum:
+            - 0
+            - 1
+      required:
+        - role
+        - customerId
+        - isActive
+      additionalProperties: false
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - bearerAuth: []

@@ -33,3 +33,8 @@ jobs:
           npm --prefix sesi-31 run data:build
           npm --prefix sesi-31 run cek:lab
           npm --prefix sesi-31 run test:bruno
+      - name: Session 33 parity, ORM ALP and unchanged Bruno collection
+        run: |
+          npm --prefix sesi-33 run compare
+          npm --prefix sesi-33 run cek:lab
+          npm --prefix sesi-33 run test:bruno

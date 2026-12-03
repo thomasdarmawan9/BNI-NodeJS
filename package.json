@@ -15,13 +15,17 @@
     "start:29": "npm --prefix sesi-29 start",
     "start:30": "npm --prefix sesi-30 run start:demo",
     "start:30:oracle": "npm --prefix sesi-30 start",
-    "setup": "npm --prefix sesi-27 ci --ignore-scripts && npm --prefix sesi-28 ci --ignore-scripts && npm --prefix sesi-29 ci --ignore-scripts && npm --prefix sesi-30 ci --ignore-scripts && npm --prefix sesi-31 ci --ignore-scripts && npm --prefix sesi-32 ci",
-    "demo": "npm --prefix sesi-25 run demo && npm --prefix sesi-26 run demo && npm --prefix sesi-27 run demo && npm --prefix sesi-28 run demo && npm --prefix sesi-29 run demo && npm --prefix sesi-30 run demo && npm --prefix sesi-31 run demo && npm --prefix sesi-32 run demo",
-    "test": "npm --prefix sesi-25 test && npm --prefix sesi-26 test && npm --prefix sesi-27 test && npm --prefix sesi-28 test && npm --prefix sesi-29 test && npm --prefix sesi-30 test && npm --prefix sesi-31 test && npm --prefix sesi-32 test",
+    "setup": "npm --prefix sesi-27 ci --ignore-scripts && npm --prefix sesi-28 ci --ignore-scripts && npm --prefix sesi-29 ci --ignore-scripts && npm --prefix sesi-30 ci --ignore-scripts && npm --prefix sesi-31 ci --ignore-scripts && npm --prefix sesi-32 ci && npm --prefix sesi-33 ci && npm --prefix sesi-34 ci",
+    "demo": "npm --prefix sesi-25 run demo && npm --prefix sesi-26 run demo && npm --prefix sesi-27 run demo && npm --prefix sesi-28 run demo && npm --prefix sesi-29 run demo && npm --prefix sesi-30 run demo && npm --prefix sesi-31 run demo && npm --prefix sesi-32 run demo && npm --prefix sesi-33 run demo && npm --prefix sesi-34 run demo",
+    "test": "npm --prefix sesi-25 test && npm --prefix sesi-26 test && npm --prefix sesi-27 test && npm --prefix sesi-28 test && npm --prefix sesi-29 test && npm --prefix sesi-30 test && npm --prefix sesi-31 test && npm --prefix sesi-32 test && npm --prefix sesi-33 test && npm --prefix sesi-34 test",
     "check": "node scripts/check-syntax.cjs",
     "start:31": "npm --prefix sesi-31 run start:demo",
     "start:31:oracle": "npm --prefix sesi-31 start",
     "start:32": "npm --prefix sesi-32 run start:demo",
-    "start:32:oracle": "npm --prefix sesi-32 start"
+    "start:32:oracle": "npm --prefix sesi-32 start",
+    "start:33": "npm --prefix sesi-33 run start:demo",
+    "start:33:oracle": "npm --prefix sesi-33 start",
+    "start:34": "npm --prefix sesi-34 run start:demo",
+    "start:34:oracle": "npm --prefix sesi-34 start"
   }
 }

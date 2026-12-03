@@ -1,0 +1,18 @@
+meta {
+  name: Page invalid
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/customers?page=0
+  body: none
+  auth: none
+}
+
+tests {
+ test("Page invalid", function() {
+  expect(res.getStatus()).to.equal(400);
+  
+ });
+}

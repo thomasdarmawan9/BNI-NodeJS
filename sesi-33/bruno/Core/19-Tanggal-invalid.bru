@@ -1,0 +1,18 @@
+meta {
+  name: Tanggal invalid
+  type: http
+  seq: 19
+}
+
+get {
+  url: {{baseUrl}}/api/accounts/1/transactions?from=2026-02-30
+  body: none
+  auth: none
+}
+
+tests {
+ test("Tanggal invalid", function() {
+  expect(res.getStatus()).to.equal(400);
+  
+ });
+}

@@ -8,7 +8,7 @@ Sumber materi: [folder PPT Google Drive](https://drive.google.com/drive/folders/
 
 1. Buka folder proyek ini melalui **File → Open Folder**.
 2. Pastikan Node.js **24 atau lebih baru** tersedia: `node --version`.
-3. Buka **Terminal → New Terminal**. Pasang dependency sesi 27–32 sekali setelah clone, lalu jalankan sesi yang diinginkan.
+3. Buka **Terminal → New Terminal**. Pasang dependency sesi 27–34 sekali setelah clone, lalu jalankan sesi yang diinginkan.
 
 ```sh
 npm run setup
@@ -36,20 +36,28 @@ npm run start:31
 
 # Sequelize, relasi dan transaksi, http://127.0.0.1:3032
 npm run start:32
+
+# SQL vs Sequelize, http://127.0.0.1:3033/docs
+npm run start:33
+
+# JWT dan hak akses, http://127.0.0.1:3034/docs
+npm run start:34
 ```
 
-Jalankan setiap server di terminal terpisah, atau hentikan dengan **Ctrl+C** sebelum mengganti sesi. Port HTTP: 26 → 3000, 27 → 3027, 28 → 3028, 29 → 3029, 30 → 3030, 31 → 3031, 32 → 3032. Panduan endpoint ada di README setiap sesi. `start:30` sengaja menjalankan **demo offline**. Jika Oracle dan `.env` sudah siap, gunakan `npm run start:30:oracle` untuk koneksi asli.
+Jalankan setiap server di terminal terpisah, atau hentikan dengan **Ctrl+C** sebelum mengganti sesi. Port HTTP: 26 → 3000, 27 → 3027, 28 → 3028, 29 → 3029, 30 → 3030, 31 → 3031, 32 → 3032, 33 → 3033, 34 → 3034. Panduan endpoint ada di README setiap sesi. `start:30` sengaja menjalankan **demo offline**. Jika Oracle dan `.env` sudah siap, gunakan `npm run start:30:oracle` untuk koneksi asli.
 
-Alternatif: setelah setup, buka **Run and Debug**, pilih sesi 25–32, lalu tekan **F5**. Sesi 30–32 menyediakan dua pilihan: **Demo Offline** dan **Oracle Thin**. Folder sesi 27–32 juga mempunyai konfigurasi F5 sendiri bila dibuka langsung sebagai workspace.
+Alternatif: setelah setup, buka **Run and Debug**, pilih sesi 25–34, lalu tekan **F5**. Sesi 30–34 menyediakan pilihan demo offline dan Oracle. Sesi 33 juga menyediakan pilihan SQL/ORM. Folder sesi 27–34 juga mempunyai konfigurasi F5 sendiri bila dibuka langsung sebagai workspace.
 
-Sesi 25–26 memakai module bawaan Node.js. Sesi 27–32 memakai package sesuai topiknya (Express, EJS, Helmet, GraphQL, node-oracledb) yang dikunci lewat lockfile; `npm run setup` memasang semuanya. Setelah pemasangan, seluruh demo dan test standar berjalan lokal tanpa database atau API key. Mode Oracle asli sesi 30 memerlukan database dan `.env`; tersedia panduan serta Compose opsional di [README sesi 30](sesi-30/README.md). Tidak ada password database yang disimpan di repo.
+Sesi 25–26 memakai module bawaan Node.js. Sesi 27–34 memakai package sesuai topiknya (Express, EJS, Helmet, GraphQL, node-oracledb) yang dikunci lewat lockfile; `npm run setup` memasang semuanya. Setelah pemasangan, seluruh demo dan test standar berjalan lokal tanpa database atau API key. Mode Oracle asli sesi 30 memerlukan database dan `.env`; tersedia panduan serta Compose opsional di [README sesi 30](sesi-30/README.md). Tidak ada password database yang disimpan di repo.
 
 Sesi 31 dan 32 menyediakan demo offline melalui start:31/start:32, dan mode Oracle melalui start:31:oracle/start:32:oracle. Sesi 32 memakai SQLite native sehingga setup sesi ini mengizinkan install script. Mode Oracle mengikuti panduan schema pada README sesi: reset sesi 31 menggantikan tabel latihan sesi 30, sedangkan sesi 32 memakai tabel S32_* terpisah.
+
+Sesi 33/34 juga mempunyai demo offline dan mode Oracle. Sesi 33 membandingkan kontrak SQL/Sequelize; sesi 34 menambahkan login, bcrypt, JWT serta hak ADMIN/TELLER/CUSTOMER. Cara login dan akun publik khusus demo ada di README sesi 34.
 
 ## Demo dan pengujian
 
 ```sh
-# Jalankan seluruh contoh sesi 25–32; server sementara berhenti sendiri
+# Jalankan seluruh contoh sesi 25–34; server sementara berhenti sendiri
 npm run demo
 
 # Seluruh pengujian perilaku
@@ -73,12 +81,12 @@ Demo sesi 26 membuat hasil latihan di `sesi-26/output/`. Server utamanya menyimp
 | 30 | Oracle Database Integration with Node.js | [Demo offline, Oracle Thin dan analisis](sesi-30/README.md) — tersedia |
 | 31 | Oracle REST API with Express & Direct SQL | [Direct SQL, Swagger, Bruno, transfer dan lab](sesi-31/README.md) — tersedia |
 | 32 | Sequelize ORM & Data Relations | [Model, relasi, SQLite offline dan Oracle](sesi-32/README.md) — tersedia |
-| 33 | Oracle REST API with Sequelize ORM | Belum diimplementasikan |
-| 34 | JWT Authentication & Secure API | Belum diimplementasikan |
+| 33 | Oracle REST API with Sequelize ORM | [SQL vs ORM, kontrak, Bruno dan ALP](sesi-33/README.md) — tersedia |
+| 34 | JWT Authentication & Secure API | [bcrypt, JWT, RBAC dan ownership](sesi-34/README.md) — tersedia |
 | 35 | Docker Containerization & API Testing | Belum diimplementasikan |
 | 36 | CI-CD, Deployment & Backend Review | Belum diimplementasikan |
 
-Folder sesi 33–36 ditambahkan ketika implementasinya dibuat. Judul mengikuti daftar file pada Drive. Materi yang telah dianalisis: **62 slide sesi 25**, **55 slide sesi 26**, **54 slide sesi 27**, **50 slide sesi 28**, **50 slide sesi 29**, **44 slide sesi 30**, **44 slide sesi 31**, dan **56 slide sesi 32**.
+Folder sesi 35–36 ditambahkan ketika implementasinya dibuat. Judul mengikuti daftar file pada Drive. Materi yang telah dianalisis: **62 slide sesi 25**, **55 slide sesi 26**, **54 slide sesi 27**, **50 slide sesi 28**, **50 slide sesi 29**, **44 slide sesi 30**, **44 slide sesi 31**, **56 slide sesi 32**, **43 slide sesi 33**, dan **50 slide sesi 34**.
 
 ## Penyesuaian terhadap PPT
 
@@ -92,4 +100,4 @@ Pengujian standar dijalankan pada Windows/Linux dengan Node.js 24/26. Workflow *
 
 ## Kontribusi sesi berikutnya
 
-Gunakan folder `sesi-33` dan seterusnya, masing-masing dengan `package.json` dan README. Gunakan prefix branch `feat/`, `fix/`, atau `docs/` sesuai perubahan. Tambahkan setup dependency bila diperlukan, pengujian sesi baru, dan perbarui daftar sesi di atas.
+Gunakan folder `sesi-35` dan seterusnya, masing-masing dengan `package.json` dan README. Gunakan prefix branch `feat/`, `fix/`, atau `docs/` sesuai perubahan. Tambahkan setup dependency bila diperlukan, pengujian sesi baru, dan perbarui daftar sesi di atas.

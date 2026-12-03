@@ -1,0 +1,25 @@
+{
+  "resource": "/api/lab/products",
+  "existingId": 1,
+  "filterParam": "q",
+  "createBody": {
+    "sellerId": 1,
+    "sku": "SKU-UJI-{{unik}}",
+    "productName": "Uji {{unik}}",
+    "price": "15000.00",
+    "stock": 5
+  },
+  "invalidBody": {
+    "sku": "",
+    "price": "-1"
+  },
+  "rubric": {
+    "listPagination": 20,
+    "detail": 10,
+    "create": 20,
+    "duplicate": 10,
+    "filterInjection": 10,
+    "delete": 10,
+    "manual": 20
+  }
+}

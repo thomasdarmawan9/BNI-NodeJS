@@ -154,6 +154,77 @@
       "skipFiles": [
         "<node_internals>/**"
       ]
+    },
+    {
+      "name": "Sesi 33 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-33/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-33",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "args": [
+        "--demo"
+      ]
+    },
+    {
+      "name": "Sesi 33 - Oracle ORM",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-33/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-33",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ]
+    },
+    {
+      "name": "Sesi 33 - Oracle SQL",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-33/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-33",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env",
+        "--env-file=env/sql.env"
+      ]
+    },
+    {
+      "name": "Sesi 34 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-34/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-34",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "args": [
+        "--demo"
+      ]
+    },
+    {
+      "name": "Sesi 34 - Oracle JWT",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-34/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-34",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ]
     }
   ]
 }

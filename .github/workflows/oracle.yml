@@ -6,12 +6,16 @@ on:
       - 'sesi-30/**'
       - 'sesi-31/**'
       - 'sesi-32/**'
+      - 'sesi-33/**'
+      - 'sesi-34/**'
       - '.github/workflows/oracle.yml'
   pull_request:
     paths:
       - 'sesi-30/**'
       - 'sesi-31/**'
       - 'sesi-32/**'
+      - 'sesi-33/**'
+      - 'sesi-34/**'
       - '.github/workflows/oracle.yml'
   workflow_dispatch:
 
@@ -79,3 +83,20 @@ jobs:
         run: npm --prefix sesi-32 run db:setup -- --confirm=BNI_LAB
       - name: Session 32 Oracle relations, decimal, locking and transactions
         run: npm --prefix sesi-32 run test:oracle
+      - name: Install sessions 33 and 34
+        run: |
+          npm --prefix sesi-33 ci
+          npm --prefix sesi-34 ci
+      - name: Session 33 Oracle ORM contract and ALP model queries
+        run: npm --prefix sesi-33 run test:oracle
+      - name: Session 33 compare actual SQL versus actual ORM
+        run: npm --prefix sesi-33 run compare:oracle
+      - name: Session 33 unchanged Bruno twice, ALP checker and ROLLUP
+        run: |
+          npm --prefix sesi-33 run test:bruno:oracle
+          npm --prefix sesi-33 run cek:lab:oracle
+          npm --prefix sesi-33 run report:oracle
+      - name: Session 34 seed users in disposable Oracle lab
+        run: npm --prefix sesi-34 run db:users -- --confirm=BNI_LAB
+      - name: Session 34 real Oracle bcrypt, JWT, RBAC and ownership
+        run: npm --prefix sesi-34 run test:oracle

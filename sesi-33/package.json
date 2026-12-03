@@ -1,0 +1,58 @@
+{
+  "name": "bni-sesi-33-sql-vs-sequelize",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "start:demo": "node src/server.js --demo",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "demo": "node examples/demo.js",
+    "test": "node --test test/*.test.js challenge/alp.test.js",
+    "test:oracle": "node --env-file-if-exists=.env scripts/oracle-tests.js",
+    "test:bruno": "node scripts/run-bruno.js",
+    "test:bruno:oracle": "node --env-file-if-exists=.env scripts/run-bruno.js --oracle",
+    "db:reset": "node --env-file-if-exists=.env scripts/db-reset.js",
+    "db:lab": "node --env-file-if-exists=.env scripts/db-lab.js",
+    "data:build": "node scripts/build-data.js",
+    "cek:lab": "node challenge/cek-lab.mjs",
+    "cek:lab:oracle": "node --env-file-if-exists=.env challenge/cek-lab.mjs --oracle",
+    "start:sql": "node --env-file-if-exists=.env --env-file=env/sql.env src/server.js",
+    "start:orm": "node --env-file-if-exists=.env --env-file=env/orm.env src/server.js",
+    "dev:sql": "node --env-file-if-exists=.env --env-file=env/sql.env --watch src/server.js",
+    "dev:orm": "node --env-file-if-exists=.env --env-file=env/orm.env --watch src/server.js",
+    "compare": "node --env-file-if-exists=.env scripts/compare.js",
+    "compare:oracle": "node --env-file-if-exists=.env scripts/compare.js --oracle",
+    "test:alp": "node --test challenge/alp.test.js",
+    "report:oracle": "node --env-file-if-exists=.env examples/report-rollup.js",
+    "db:alp": "node --env-file-if-exists=.env scripts/db-alp.js"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "oracledb": "26.1.0",
+    "swagger-ui-express": "5.0.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7",
+    "sequelize": "6.37.8",
+    "sqlite3": "6.0.1"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@usebruno/cli": "4.3.0"
+  },
+  "overrides": {
+    "tar": "8.1.0",
+    "sequelize": {
+      "uuid": "11.1.1"
+    }
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true,
+    "oracledb@26.1.0": true,
+    "@scarf/scarf@1.4.0": false,
+    "protobufjs@7.6.6": false
+  }
+}

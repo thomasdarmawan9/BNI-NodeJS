@@ -1,0 +1,30 @@
+meta {
+  name: Saldo kurang
+  type: http
+  seq: 23
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fromAccountId": 1,
+    "toAccountId": 2,
+    "amount": "999999999999.00"
+  }
+}
+
+tests {
+ test("Saldo kurang", function() {
+  expect(res.getStatus()).to.equal(409);
+  expect(res.getBody().error.code).to.equal('INSUFFICIENT_BALANCE');
+ });
+}

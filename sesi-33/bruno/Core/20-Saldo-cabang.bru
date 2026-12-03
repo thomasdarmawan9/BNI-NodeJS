@@ -1,0 +1,18 @@
+meta {
+  name: Saldo cabang
+  type: http
+  seq: 20
+}
+
+get {
+  url: {{baseUrl}}/api/reports/branch-balances
+  body: none
+  auth: none
+}
+
+tests {
+ test("Saldo cabang", function() {
+  expect(res.getStatus()).to.equal(200);
+  expect(res.getBody()).to.have.length(3);
+ });
+}

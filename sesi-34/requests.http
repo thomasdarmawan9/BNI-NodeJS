@@ -1,0 +1,51 @@
+@base = http://127.0.0.1:3034
+
+### Login nasabah (akun publik hanya untuk demo)
+# @name login
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"username":"demo.rina","password":"Demo-BNI-NodeJS!2026"}
+
+### Rekening sendiri -> 200
+GET {{base}}/api/accounts/1
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Rekening nasabah lain -> 403
+GET {{base}}/api/accounts/3
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Daftar nasabah bagi CUSTOMER -> 403
+GET {{base}}/api/customers
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Transfer sendiri -> 201
+POST {{base}}/api/transfers
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{"fromAccountId":1,"toAccountId":2,"amount":"250000.00"}
+
+### Register selalu CUSTOMER tanpa link rekening
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{"username":"peserta.baru","password":"Kata-Sandi-Latihan!2026"}
+
+### Login ADMIN
+# @name admin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{"username":"demo.admin","password":"Demo-BNI-NodeJS!2026"}
+
+### ADMIN boleh melihat daftar user tanpa hash
+GET {{base}}/api/users
+Authorization: Bearer {{admin.response.body.accessToken}}
+
+### ADMIN tidak boleh transfer -> 403
+POST {{base}}/api/transfers
+Authorization: Bearer {{admin.response.body.accessToken}}
+Content-Type: application/json
+
+{"fromAccountId":1,"toAccountId":2,"amount":"1.00"}

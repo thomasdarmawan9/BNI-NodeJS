@@ -1,0 +1,18 @@
+meta {
+  name: Arus kas
+  type: http
+  seq: 21
+}
+
+get {
+  url: {{baseUrl}}/api/reports/cashflow?from=2026-03-01&to=2026-03-31
+  body: none
+  auth: none
+}
+
+tests {
+ test("Arus kas", function() {
+  expect(res.getStatus()).to.equal(200);
+  expect(res.getBody().totalIn).to.match(/^\d+\.\d{2}$/);
+ });
+}

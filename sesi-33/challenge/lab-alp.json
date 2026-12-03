@@ -1,0 +1,20 @@
+{
+  "resource": "/api/alp/orders",
+  "table": "MKT_ORDERS",
+  "idColumn": "ORDER_ID",
+  "model": "Order",
+  "filter": {
+    "param": "status",
+    "value": "PAID"
+  },
+  "child": {
+    "resource": "items",
+    "model": "Item",
+    "table": "MKT_ORDER_ITEMS",
+    "fkColumn": "ORDER_ID"
+  },
+  "money": [
+    "totalAmount",
+    "unitPrice"
+  ]
+}

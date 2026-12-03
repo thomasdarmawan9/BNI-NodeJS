@@ -1,0 +1,30 @@
+meta {
+  name: Transfer 404
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fromAccountId": 1,
+    "toAccountId": 999999,
+    "amount": "1.00"
+  }
+}
+
+tests {
+ test("Transfer 404", function() {
+  expect(res.getStatus()).to.equal(404);
+  
+ });
+}
