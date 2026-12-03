@@ -1,0 +1,48 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: bni-nodejs:35
+    init: true
+    environment: &app-env
+      APP_MODE: oracle
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      DB_USER: BNI_LAB
+      DB_PASSWORD: ${DB_PASSWORD:?Isi DB_PASSWORD di .env lokal}
+      DB_CONNECT_STRING: db:1521/FREEPDB1
+      JWT_SECRET: ${JWT_SECRET:?Buat secret dengan env:init}
+    ports: ["127.0.0.1:3035:3000"]
+    depends_on:
+      db: {condition: service_healthy}
+      init: {condition: service_completed_successfully}
+    mem_limit: 512m
+    stop_grace_period: 15s
+  init:
+    build:
+      context: .
+      target: runtime
+    image: bni-nodejs:35
+    environment:
+      <<: *app-env
+      LAB_ALLOW_DEMO_USERS: "true"
+    command: ["node","scripts/db-init.js","--confirm=BNI_LAB"]
+    depends_on:
+      db: {condition: service_healthy}
+  db:
+    image: gvenzl/oracle-free:23.26.4-slim-faststart
+    environment:
+      ORACLE_RANDOM_PASSWORD: "true"
+      APP_USER: BNI_LAB
+      APP_USER_PASSWORD: ${DB_PASSWORD:?Isi DB_PASSWORD di .env lokal}
+    volumes: ["oracle_lab:/opt/oracle/oradata"]
+    healthcheck:
+      test: ["CMD","healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+volumes:
+  oracle_lab:

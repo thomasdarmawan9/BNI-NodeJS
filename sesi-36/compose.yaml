@@ -1,0 +1,20 @@
+services:
+  api:
+    build:
+      context: .
+      target: runtime
+    image: bni-nodejs:36
+    init: true
+    environment:
+      APP_MODE: demo
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+    ports: ["127.0.0.1:3036:3000"]
+    mem_limit: 512m
+    cpus: 1.0
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    stop_grace_period: 15s

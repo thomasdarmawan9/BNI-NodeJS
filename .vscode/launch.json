@@ -225,6 +225,96 @@
       "runtimeArgs": [
         "--env-file-if-exists=.env"
       ]
+    },
+    {
+      "name": "Sesi 35 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-35/src/server.js",
+      "args": [
+        "--demo"
+      ],
+      "cwd": "${workspaceFolder}/sesi-35",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 35 - Oracle",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-35/src/server.js",
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
+      "cwd": "${workspaceFolder}/sesi-35",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 35 - Jest",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-35/node_modules/jest/bin/jest.js",
+      "runtimeArgs": [
+        "--experimental-vm-modules"
+      ],
+      "args": [
+        "--runInBand"
+      ],
+      "cwd": "${workspaceFolder}/sesi-35",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 36 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-36/src/server.js",
+      "args": [
+        "--demo"
+      ],
+      "cwd": "${workspaceFolder}/sesi-36",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 36 - Oracle",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-36/src/server.js",
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
+      "cwd": "${workspaceFolder}/sesi-36",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 36 - Jest",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-36/node_modules/jest/bin/jest.js",
+      "runtimeArgs": [
+        "--experimental-vm-modules"
+      ],
+      "args": [
+        "--runInBand"
+      ],
+      "cwd": "${workspaceFolder}/sesi-36",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     }
   ]
 }

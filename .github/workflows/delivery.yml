@@ -1,0 +1,162 @@
+name: Docker delivery
+on:
+  push:
+    paths: ['sesi-35/**', 'sesi-36/**', '.github/workflows/delivery.yml']
+  pull_request:
+    paths: ['sesi-35/**', 'sesi-36/**', '.github/workflows/delivery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: delivery-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        lesson: [35, 36]
+    defaults:
+      run:
+        working-directory: sesi-${{ matrix.lesson }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: sesi-${{ matrix.lesson }}/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm audit --audit-level=high
+
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        lesson: [35, 36]
+    defaults:
+      run:
+        working-directory: sesi-${{ matrix.lesson }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: sesi-${{ matrix.lesson }}/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm run test:unit
+
+  integration:
+    needs: [lint, unit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        lesson: [35, 36]
+    defaults:
+      run:
+        working-directory: sesi-${{ matrix.lesson }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: sesi-${{ matrix.lesson }}/package-lock.json
+      - run: npm ci
+      - run: npm run test:coverage
+      - if: matrix.lesson == 36
+        run: npm run railway:check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-${{ matrix.lesson }}
+          path: sesi-${{ matrix.lesson }}/coverage
+          retention-days: 3
+
+  image:
+    needs: [integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: [35, 36]
+    env:
+      LESSON: ${{ matrix.lesson }}
+      SMOKE_USERNAME: demo.rina
+      SMOKE_PASSWORD: Demo-BNI-NodeJS!2026
+      SMOKE_ACCOUNT_ID: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - name: Explicit test stage
+        run: docker build --target test -t bni-nodejs:$LESSON-test sesi-$LESSON
+      - name: Runtime tagged with commit
+        run: docker build --target runtime --build-arg APP_VERSION="$GITHUB_SHA" -t bni-nodejs:$LESSON -t bni-nodejs:$LESSON-$GITHUB_SHA sesi-$LESSON
+      - name: Compose demo with real healthcheck
+        run: docker compose -f sesi-$LESSON/compose.yaml up -d --wait --wait-timeout 120
+      - name: Read-only smoke against built container
+        run: node sesi-36/scripts/smoke.js http://127.0.0.1:30$LESSON --demo
+      - name: Non-root and no Jest in runtime
+        run: |
+          docker compose -f sesi-$LESSON/compose.yaml exec -T api node -e "if(process.getuid()===0)process.exit(1)"
+          docker compose -f sesi-$LESSON/compose.yaml exec -T api node -e "try{require.resolve('jest');process.exit(1)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}"
+      - name: Graceful SIGTERM and release evidence
+        run: |
+          docker compose -f sesi-$LESSON/compose.yaml stop -t 15 api
+          docker compose -f sesi-$LESSON/compose.yaml logs api > container.log
+          grep -q shutdown_complete container.log
+          container=$(docker compose -f sesi-$LESSON/compose.yaml ps -aq api)
+          test "$(docker inspect --format '{{.State.ExitCode}}' "$container")" = "0"
+          docker image inspect bni-nodejs:$LESSON-$GITHUB_SHA --format '{{.Id}}' > release-image-id.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: image-evidence-${{ matrix.lesson }}
+          path: release-image-id.txt
+          retention-days: 3
+      - name: Cleanup demo
+        if: always()
+        run: docker compose -f sesi-$LESSON/compose.yaml down
+
+  oracle-compose:
+    needs: [integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: [35, 36]
+    env:
+      LESSON: ${{ matrix.lesson }}
+      SMOKE_USERNAME: demo.rina
+      SMOKE_PASSWORD: Demo-BNI-NodeJS!2026
+      SMOKE_ACCOUNT_ID: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+      - name: Ephemeral lab credentials without printing
+        run: node -e "const fs=require('node:fs'),c=require('node:crypto');fs.writeFileSync('sesi-'+process.env.LESSON+'/.env','DB_PASSWORD=CiLab_'+c.randomBytes(16).toString('hex')+'\nJWT_SECRET='+c.randomBytes(32).toString('hex')+'\n')"
+      - name: Oracle healthy then bootstrap then API
+        run: docker compose --env-file sesi-$LESSON/.env -f sesi-$LESSON/compose.oracle.yaml up -d --build --wait --wait-timeout 420
+      - name: Smoke on Oracle, concurrent idempotency and rollback
+        run: |
+          node sesi-36/scripts/smoke.js http://127.0.0.1:30$LESSON
+          docker compose --env-file sesi-$LESSON/.env -f sesi-$LESSON/compose.oracle.yaml exec -T api node scripts/oracle-tests.js
+      - name: Bootstrap rerun preserves existing data
+        run: docker compose --env-file sesi-$LESSON/.env -f sesi-$LESSON/compose.oracle.yaml run --rm init
+      - name: Database outage changes readiness but not liveness
+        run: |
+          docker compose --env-file sesi-$LESSON/.env -f sesi-$LESSON/compose.oracle.yaml stop db
+          node -e "const base='http://127.0.0.1:30'+process.env.LESSON;Promise.all([fetch(base+'/health',{signal:AbortSignal.timeout(6000)}),fetch(base+'/live')]).then(async([a,b])=>{if(a.status!==503||b.status!==200)process.exit(1);const body=await a.json();if(body.db!=='down')process.exit(1);console.log('DB outage: health 503/down, live 200')}).catch(()=>process.exit(1))"
+      - name: Cleanup disposable database
+        if: always()
+        run: docker compose --env-file sesi-$LESSON/.env -f sesi-$LESSON/compose.oracle.yaml down --volumes

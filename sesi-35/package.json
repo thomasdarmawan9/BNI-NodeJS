@@ -1,0 +1,63 @@
+{
+  "name": "bni-sesi-35-docker-api-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "start:demo": "node src/server.js --demo",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:unit": "npm test -- --selectProjects unit",
+    "test:integration": "npm test -- --selectProjects integration",
+    "test:coverage": "npm test -- --coverage",
+    "test:oracle": "node --env-file-if-exists=.env scripts/oracle-tests.js",
+    "demo": "node examples/demo.js",
+    "demo:services": "node examples/service-call.js",
+    "db:setup": "node --env-file-if-exists=.env scripts/db-setup.js",
+    "db:users": "node --env-file-if-exists=.env scripts/db-users.js",
+    "db:init": "node --env-file-if-exists=.env scripts/db-init.js",
+    "env:init": "node scripts/init-env.js",
+    "docker:build": "docker build --target runtime -t bni-nodejs:35 .",
+    "docker:test": "docker build --target test -t bni-nodejs:35-test .",
+    "lint": "eslint src scripts examples test jest.config.js"
+  },
+  "dependencies": {
+    "bcrypt": "6.0.0",
+    "cors": "2.8.6",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.0",
+    "jsonwebtoken": "9.0.3",
+    "oracledb": "26.1.0",
+    "sequelize": "6.37.8",
+    "sqlite3": "6.0.1",
+    "swagger-ui-express": "5.0.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
+    "jest": "30.5.2",
+    "supertest": "7.3.2"
+  },
+  "overrides": {
+    "tar": "8.1.0",
+    "sequelize": {
+      "uuid": "11.1.1"
+    }
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true,
+    "oracledb@26.1.0": true,
+    "bcrypt@6.0.0": true,
+    "@scarf/scarf@1.4.0": false,
+    "@parcel/watcher@2.6.0": false
+  }
+}
