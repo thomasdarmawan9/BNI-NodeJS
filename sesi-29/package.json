@@ -1,0 +1,24 @@
+{
+  "name": "bni-sesi-29-rest-mvc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Praktik PPT sesi 29: REST, MVC, OpenAPI dan GraphQL",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "demo": "node examples/demo.js",
+    "docs:build": "node scripts/build-openapi.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "graphql": "16.15.0"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0"
+  }
+}

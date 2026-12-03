@@ -8,7 +8,7 @@ Sumber materi: [folder PPT Google Drive](https://drive.google.com/drive/folders/
 
 1. Buka folder proyek ini melalui **File → Open Folder**.
 2. Pastikan Node.js **24 atau lebih baru** tersedia: `node --version`.
-3. Buka **Terminal → New Terminal**. Pasang dependency sesi 27–28 sekali setelah clone, lalu jalankan sesi yang diinginkan.
+3. Buka **Terminal → New Terminal**. Pasang dependency sesi 27–30 sekali setelah clone, lalu jalankan sesi yang diinginkan.
 
 ```sh
 npm run setup
@@ -24,18 +24,24 @@ npm run start:27
 
 # Express Middleware dan form, http://127.0.0.1:3028
 npm run start:28
+
+# REST, MVC, OpenAPI dan GraphQL, http://127.0.0.1:3029
+npm run start:29
+
+# Demo offline materi Oracle, http://127.0.0.1:3030
+npm run start:30
 ```
 
-Jalankan setiap server di terminal terpisah, atau hentikan dengan **Ctrl+C** sebelum mengganti sesi. Sesi 26 tersedia di [port 3000](http://127.0.0.1:3000/health), sesi 27 di [port 3027](http://127.0.0.1:3027), dan sesi 28 di [port 3028](http://127.0.0.1:3028). Panduan endpoint ada di README setiap sesi.
+Jalankan setiap server di terminal terpisah, atau hentikan dengan **Ctrl+C** sebelum mengganti sesi. Port HTTP: 26 → 3000, 27 → 3027, 28 → 3028, 29 → 3029, 30 → 3030. Panduan endpoint ada di README setiap sesi. `start:30` sengaja menjalankan **demo offline**. Jika Oracle dan `.env` sudah siap, gunakan `npm run start:30:oracle` untuk koneksi asli.
 
-Alternatif: setelah setup, buka **Run and Debug**, pilih sesi 25, 26, 27, atau 28, lalu tekan **F5**. Tidak perlu extension tambahan selain dukungan Node.js bawaan VS Code. Folder sesi 27 dan 28 juga mempunyai konfigurasi F5 sendiri bila dibuka langsung sebagai workspace.
+Alternatif: setelah setup, buka **Run and Debug**, pilih sesi 25–30, lalu tekan **F5**. Sesi 30 menyediakan dua pilihan: **Demo Offline** dan **Oracle Thin**. Folder sesi 27–30 juga mempunyai konfigurasi F5 sendiri bila dibuka langsung sebagai workspace.
 
-Sesi 25–26 memakai module bawaan Node.js dan tidak memerlukan install package. Sesi 27 memakai **Express 5 + EJS**, dan sesi 28 memakai **Express 5 + Helmet**; `npm run setup` memasangnya lewat lockfile masing-masing. Internet hanya diperlukan untuk pemasangan package. Setelah itu seluruh demo dan test berjalan lokal, tanpa database atau API key. File `.env` opsional; nilai default tersedia. Pesan `.env not found. Continuing without it.` tidak menggagalkan program.
+Sesi 25–26 memakai module bawaan Node.js. Sesi 27–30 memakai package sesuai topiknya (Express, EJS, Helmet, GraphQL, node-oracledb) yang dikunci lewat lockfile; `npm run setup` memasang semuanya. Setelah pemasangan, seluruh demo dan test standar berjalan lokal tanpa database atau API key. Mode Oracle asli sesi 30 memerlukan database dan `.env`; tersedia panduan serta Compose opsional di [README sesi 30](sesi-30/README.md). Tidak ada password database yang disimpan di repo.
 
 ## Demo dan pengujian
 
 ```sh
-# Jalankan seluruh contoh sesi 25–28; server sementara berhenti sendiri
+# Jalankan seluruh contoh sesi 25–30; server sementara berhenti sendiri
 npm run demo
 
 # Seluruh pengujian perilaku
@@ -55,8 +61,8 @@ Demo sesi 26 membuat hasil latihan di `sesi-26/output/`. Server utamanya menyimp
 | 26 | Node.js File System, Streams & HTTP | [Kode dan analisis](sesi-26/README.md) — tersedia |
 | 27 | Express.js Fundamentals & Routing | [Kode dan analisis](sesi-27/README.md) — tersedia |
 | 28 | Express Middleware & Request Handling | [Kode dan analisis](sesi-28/README.md) — tersedia |
-| 29 | REST API & MVC Architecture | Belum diimplementasikan |
-| 30 | Oracle Database Integration with Node.js | Belum diimplementasikan |
+| 29 | REST API & MVC Architecture | [Kode, OpenAPI dan analisis](sesi-29/README.md) — tersedia |
+| 30 | Oracle Database Integration with Node.js | [Demo offline, Oracle Thin dan analisis](sesi-30/README.md) — tersedia |
 | 31 | Oracle REST API with Express & Direct SQL | Belum diimplementasikan |
 | 32 | Sequelize ORM & Data Relations | Belum diimplementasikan |
 | 33 | Oracle REST API with Sequelize ORM | Belum diimplementasikan |
@@ -64,7 +70,7 @@ Demo sesi 26 membuat hasil latihan di `sesi-26/output/`. Server utamanya menyimp
 | 35 | Docker Containerization & API Testing | Belum diimplementasikan |
 | 36 | CI-CD, Deployment & Backend Review | Belum diimplementasikan |
 
-Folder sesi 29–36 ditambahkan ketika implementasinya dibuat. Judul mengikuti daftar file pada Drive. Materi yang telah dianalisis: **62 slide sesi 25**, **55 slide sesi 26**, **54 slide sesi 27**, dan **50 slide sesi 28**.
+Folder sesi 31–36 ditambahkan ketika implementasinya dibuat. Judul mengikuti daftar file pada Drive. Materi yang telah dianalisis: **62 slide sesi 25**, **55 slide sesi 26**, **54 slide sesi 27**, **50 slide sesi 28**, **50 slide sesi 29**, dan **44 slide sesi 30**.
 
 ## Penyesuaian terhadap PPT
 
@@ -72,8 +78,10 @@ PPT menyebut Node.js 26 LTS pada prasyarat, sedangkan contoh `engines` sesi 25 m
 
 Potongan PPT dilengkapi dengan import, konfigurasi, fixture, pemanggilan fungsi, penanganan error, dan cleanup agar bisa dijalankan. `validateAmount`, formatter Rupiah, kode penolakan, pola event, route `/logs`, format error, serta pipeline total mutasi mengikuti konsep PPT. Pemetaan nomor slide, file, perintah, dan hasil tersedia di README setiap sesi.
 
-Semua rekening dan transaksi adalah data latihan. Simulasi sesi 25 dan 28 tidak melakukan debit/kredit. Sesi 27–28 memakai repository di memory yang kembali ke data awal ketika server restart. Header channel sesi 28 hanya contoh middleware factory dan bukan authentication. Transaksi finansial nyata memerlukan database transaction, kontrol akses, dan infrastruktur audit yang sesuai.
+Semua rekening dan transaksi adalah data latihan. Sesi 29 mengubah saldo dummy di memory dan memperagakan ETag/idempotency; identitasnya adalah token demo publik. Sesi 30 memisahkan fixture offline dari koneksi Oracle asli, dan seed SQL-nya merupakan rekonstruksi deterministik dengan angka acuan PPT. Lihat batas penggunaan pada README masing-masing. Transaksi finansial nyata memerlukan database transaction, kontrol akses, dan infrastruktur audit yang sesuai.
+
+Pengujian standar dijalankan pada Windows/Linux dengan Node.js 24/26. Workflow **Oracle integration** menyiapkan database sementara BNI_LAB untuk memeriksa Thin driver, SQL, precision NUMBER, commit/rollback dan lab ALP terhadap Oracle asli. Pengujian lokal offline tidak diklaim sebagai bukti koneksi ke Oracle milik pengguna.
 
 ## Kontribusi sesi berikutnya
 
-Gunakan folder `sesi-29`, `sesi-30`, dan seterusnya, masing-masing dengan `package.json` dan README. Gunakan prefix branch `feat/`, `fix/`, atau `docs/` sesuai perubahan. Tambahkan setup dependency bila diperlukan, pengujian sesi baru, dan perbarui daftar sesi di atas.
+Gunakan folder `sesi-31`, `sesi-32`, dan seterusnya, masing-masing dengan `package.json` dan README. Gunakan prefix branch `feat/`, `fix/`, atau `docs/` sesuai perubahan. Tambahkan setup dependency bila diperlukan, pengujian sesi baru, dan perbarui daftar sesi di atas.

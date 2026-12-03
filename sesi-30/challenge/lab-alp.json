@@ -1,0 +1,6 @@
+{
+  "resource": "orders", "table": "MKT_ORDERS", "idColumn": "ORDER_ID",
+  "filter": { "param": "status", "column": "STATUS", "value": "PAID" },
+  "child": { "resource": "items", "table": "MKT_ORDER_ITEMS", "idColumn": "ITEM_ID", "fkColumn": "ORDER_ID" },
+  "note": "Contoh ALP marketplace; sesuaikan query, mapper, schema dan test jika memakai tema tim lain."
+}

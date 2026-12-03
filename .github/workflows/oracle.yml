@@ -1,0 +1,59 @@
+name: Oracle integration
+
+on:
+  push:
+    paths:
+      - 'sesi-30/**'
+      - '.github/workflows/oracle.yml'
+  pull_request:
+    paths:
+      - 'sesi-30/**'
+      - '.github/workflows/oracle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  oracle:
+    name: Oracle Thin integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      oracle:
+        image: gvenzl/oracle-free:23.26.4-slim-faststart
+        env:
+          ORACLE_RANDOM_PASSWORD: true
+          APP_USER: BNI_LAB
+          # Credential hanya untuk database sementara dalam job CI ini.
+          APP_USER_PASSWORD: Temporary_CI_Only_3030
+        ports:
+          - 1521:1521
+        options: >-
+          --health-cmd healthcheck.sh
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 30
+    env:
+      DB_USER: BNI_LAB
+      DB_PASSWORD: Temporary_CI_Only_3030
+      DB_CONNECT_STRING: localhost:1521/FREEPDB1
+      DB_POOL_MIN: 1
+      DB_POOL_MAX: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Install Thin driver
+        run: npm --prefix sesi-30 ci --ignore-scripts
+      - name: Reset disposable CI schema
+        run: npm --prefix sesi-30 run db:reset -- --confirm=BNI_LAB
+      - name: Create example ALP tables
+        run: npm --prefix sesi-30 run db:alp -- --confirm=BNI_LAB
+      - name: Standalone connection
+        run: npm --prefix sesi-30 run cek
+      - name: Real Oracle HTTP, pool, SQL, commit and rollback
+        run: npm --prefix sesi-30 run test:oracle
+      - name: Compare ALP endpoints against Oracle
+        run: npm --prefix sesi-30 run cek:lab
