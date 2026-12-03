@@ -63,7 +63,7 @@ Buka port 3035 yang dipetakan ke port container 3000. Hentikan dengan docker com
 
 Dockerfile memiliki stage deps, test, production-deps dan runtime. Jalankan --target test secara eksplisit: BuildKit tidak otomatis menjalankan stage test saat target runtime dipilih. Runtime tanpa Jest/ESLint, USER node, exec-form CMD, healthcheck dan image Node 26.14.0 yang dikunci digest.
 
-PPT menggunakan Alpine sebagai contoh; implementasi memilih Debian bookworm-slim agar binary native bcrypt/sqlite3 memakai glibc yang konsisten. Base digest harus diperbarui terencana setelah audit dan pengujian.
+PPT menggunakan Alpine sebagai contoh; implementasi memilih Debian trixie-slim agar kebutuhan glibc binary native sqlite3 6 dan bcrypt terpenuhi; build pada bookworm menemukan ketidakcocokan GLIBC_2.38. Base digest harus diperbarui terencana setelah audit dan pengujian.
 
 Compose demo memakai init:true, memory/CPU limit, read-only root filesystem, /tmp sementara, cap_drop dan no-new-privileges. Server container listen 0.0.0.0. .env/wallet/private key dikecualikan build context. Secret hanya diberikan pada runtime.
 

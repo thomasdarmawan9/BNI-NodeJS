@@ -35,7 +35,7 @@ beforeAll(async () => {
   }
 });
 afterAll(async () => {
-  await r.close();
+  await r?.close();
 });
 const send = (token, body, key) => {
   const req = request(r.app)
