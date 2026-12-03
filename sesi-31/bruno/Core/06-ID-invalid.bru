@@ -1,0 +1,18 @@
+meta {
+  name: ID invalid
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/customers/abc
+  body: none
+  auth: none
+}
+
+tests {
+ test("ID invalid", function() {
+  expect(res.getStatus()).to.equal(400);
+  
+ });
+}

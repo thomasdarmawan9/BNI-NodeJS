@@ -1,0 +1,18 @@
+meta {
+  name: Rekening
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/accounts/1
+  body: none
+  auth: none
+}
+
+tests {
+ test("Rekening", function() {
+  expect(res.getStatus()).to.equal(200);
+  expect(res.getBody().balance).to.match(/^\d+\.\d{2}$/);
+ });
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Nol
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fromAccountId": 1,
+    "toAccountId": 2,
+    "amount": "0"
+  }
+}
+
+tests {
+ test("Nol", function() {
+  expect(res.getStatus()).to.equal(400);
+  expect(res.getBody().error.details[0].issue).to.equal('too_small');
+ });
+}

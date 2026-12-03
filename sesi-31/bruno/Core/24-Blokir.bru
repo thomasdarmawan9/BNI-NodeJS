@@ -1,0 +1,30 @@
+meta {
+  name: Blokir
+  type: http
+  seq: 24
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fromAccountId": 1,
+    "toAccountId": 11,
+    "amount": "1.00"
+  }
+}
+
+tests {
+ test("Blokir", function() {
+  expect(res.getStatus()).to.equal(409);
+  expect(res.getBody().error.code).to.equal('ACCOUNT_BLOCKED');
+ });
+}

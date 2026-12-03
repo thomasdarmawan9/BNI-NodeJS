@@ -28,3 +28,8 @@ jobs:
         run: npm test
       - name: All examples
         run: npm run demo
+      - name: Session 31 fixture, lab and Bruno twice
+        run: |
+          npm --prefix sesi-31 run data:build
+          npm --prefix sesi-31 run cek:lab
+          npm --prefix sesi-31 run test:bruno

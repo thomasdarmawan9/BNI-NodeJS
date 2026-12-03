@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "BNI Sesi 31",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

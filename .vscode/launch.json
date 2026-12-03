@@ -7,9 +7,13 @@
       "request": "launch",
       "program": "${workspaceFolder}/sesi-25/src/app.js",
       "cwd": "${workspaceFolder}/sesi-25",
-      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
       "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     },
     {
       "name": "Sesi 26 - HTTP Server",
@@ -17,9 +21,13 @@
       "request": "launch",
       "program": "${workspaceFolder}/sesi-26/src/server.js",
       "cwd": "${workspaceFolder}/sesi-26",
-      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
       "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     },
     {
       "name": "Sesi 27 - Express Routing dan EJS",
@@ -27,9 +35,13 @@
       "request": "launch",
       "program": "${workspaceFolder}/sesi-27/src/server.js",
       "cwd": "${workspaceFolder}/sesi-27",
-      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
       "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     },
     {
       "name": "Sesi 28 - Express Middleware",
@@ -37,27 +49,111 @@
       "request": "launch",
       "program": "${workspaceFolder}/sesi-28/src/server.js",
       "cwd": "${workspaceFolder}/sesi-28",
-      "runtimeArgs": ["--env-file-if-exists=.env"],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
       "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     },
     {
-      "name": "Sesi 29 - REST MVC", "type": "node", "request": "launch",
-      "program": "${workspaceFolder}/sesi-29/src/server.js", "cwd": "${workspaceFolder}/sesi-29",
-      "runtimeArgs": ["--env-file-if-exists=.env"], "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "name": "Sesi 29 - REST MVC",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-29/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-29",
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     },
     {
-      "name": "Sesi 30 - Demo Offline", "type": "node", "request": "launch",
-      "program": "${workspaceFolder}/sesi-30/src/server.js", "args": ["--demo"],
-      "cwd": "${workspaceFolder}/sesi-30", "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "name": "Sesi 30 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-30/src/server.js",
+      "args": [
+        "--demo"
+      ],
+      "cwd": "${workspaceFolder}/sesi-30",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     },
     {
-      "name": "Sesi 30 - Oracle Thin", "type": "node", "request": "launch",
-      "program": "${workspaceFolder}/sesi-30/src/server.js", "cwd": "${workspaceFolder}/sesi-30",
-      "runtimeArgs": ["--env-file-if-exists=.env"], "console": "integratedTerminal",
-      "skipFiles": ["<node_internals>/**"]
+      "name": "Sesi 30 - Oracle Thin",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-30/src/server.js",
+      "cwd": "${workspaceFolder}/sesi-30",
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 31 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-31/src/server.js",
+      "args": [
+        "--demo"
+      ],
+      "cwd": "${workspaceFolder}/sesi-31",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 31 - Oracle Thin",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-31/src/server.js",
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
+      "cwd": "${workspaceFolder}/sesi-31",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 32 - Demo Offline",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-32/src/server.js",
+      "args": [
+        "--demo"
+      ],
+      "cwd": "${workspaceFolder}/sesi-32",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Sesi 32 - Oracle Thin",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/sesi-32/src/server.js",
+      "runtimeArgs": [
+        "--env-file-if-exists=.env"
+      ],
+      "cwd": "${workspaceFolder}/sesi-32",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
     }
   ]
 }

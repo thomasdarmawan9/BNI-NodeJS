@@ -1,0 +1,18 @@
+meta {
+  name: Read deleted
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/customers/{{customerId}}
+  body: none
+  auth: none
+}
+
+tests {
+ test("Read deleted", function() {
+  expect(res.getStatus()).to.equal(404);
+  
+ });
+}

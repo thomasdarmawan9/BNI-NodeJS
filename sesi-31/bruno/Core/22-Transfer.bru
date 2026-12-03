@@ -1,0 +1,31 @@
+meta {
+  name: Transfer
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/api/transfers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fromAccountId": 1,
+    "toAccountId": 2,
+    "amount": "250000.00",
+    "description": "Bruno"
+  }
+}
+
+tests {
+ test("Transfer", function() {
+  expect(res.getStatus()).to.equal(201);
+  expect(res.getBody().refNo).to.match(/^REF-SIM-T/); expect(res.getBody().amount).to.equal('250000.00');
+ });
+}

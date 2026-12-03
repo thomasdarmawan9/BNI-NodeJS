@@ -1,0 +1,22 @@
+@base = http://127.0.0.1:3031
+
+### Pagination sesuai PPT
+GET {{base}}/api/customers?page=2&pageSize=2&q=contoh&segment=UMKM
+
+### Empat mutasi Maret
+GET {{base}}/api/accounts/1/transactions?from=2026-03-01&to=2026-03-31
+
+### Transfer 201
+POST {{base}}/api/transfers
+Content-Type: application/json
+
+{"fromAccountId":1,"toAccountId":2,"amount":"250000.00","description":"Latihan PPT"}
+
+### Saldo kurang 409
+POST {{base}}/api/transfers
+Content-Type: application/json
+
+{"fromAccountId":1,"toAccountId":2,"amount":"999999999999.00"}
+
+### Nasabah tidak ada 404
+GET {{base}}/api/customers/999999

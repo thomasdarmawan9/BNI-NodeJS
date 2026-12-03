@@ -1,0 +1,36 @@
+meta {
+  name: Create
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/lab/products
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "sellerId": 1,
+    "sku": "SKU-{{unique}}",
+    "productName": "Uji {{unique}}",
+    "price": "15000.00",
+    "stock": 5
+  }
+}
+
+script:pre-request {
+ bru.setVar('unique',Date.now()+'-'+Math.random().toString(16).slice(2));
+}
+
+tests {
+ test("Create", function() {
+  expect(res.getStatus()).to.equal(201);
+  bru.setVar('productId',res.getBody().id);
+ });
+}

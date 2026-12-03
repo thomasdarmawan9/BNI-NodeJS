@@ -1,0 +1,35 @@
+{
+  "name": "bni-sesi-31-oracle-rest-sql",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "start:demo": "node src/server.js --demo",
+    "dev": "node --env-file-if-exists=.env --watch src/server.js",
+    "demo": "node examples/demo.js",
+    "test": "node --test test/*.test.js",
+    "test:oracle": "node --env-file-if-exists=.env scripts/oracle-tests.js",
+    "test:bruno": "node scripts/run-bruno.js",
+    "test:bruno:oracle": "node --env-file-if-exists=.env scripts/run-bruno.js --oracle",
+    "db:reset": "node --env-file-if-exists=.env scripts/db-reset.js",
+    "db:lab": "node --env-file-if-exists=.env scripts/db-lab.js",
+    "data:build": "node scripts/build-data.js",
+    "cek:lab": "node challenge/cek-lab.mjs",
+    "cek:lab:oracle": "node --env-file-if-exists=.env challenge/cek-lab.mjs --oracle"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "oracledb": "26.1.0",
+    "swagger-ui-express": "5.0.1",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-parser": "13.1.0",
+    "@usebruno/cli": "4.3.0"
+  }
+}

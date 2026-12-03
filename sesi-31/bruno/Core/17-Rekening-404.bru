@@ -1,0 +1,18 @@
+meta {
+  name: Rekening 404
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/api/accounts/999999
+  body: none
+  auth: none
+}
+
+tests {
+ test("Rekening 404", function() {
+  expect(res.getStatus()).to.equal(404);
+  
+ });
+}

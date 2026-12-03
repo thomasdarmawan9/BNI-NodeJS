@@ -1,0 +1,18 @@
+meta {
+  name: Deleted
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/lab/products/{{productId}}
+  body: none
+  auth: none
+}
+
+tests {
+ test("Deleted", function() {
+  expect(res.getStatus()).to.equal(404);
+  
+ });
+}

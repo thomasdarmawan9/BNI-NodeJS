@@ -1,0 +1,36 @@
+meta {
+  name: Create
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/customers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fullName": "Bruno Uji",
+    "email": "{{email}}",
+    "phone": null,
+    "segment": "UMKM",
+    "branchId": 1
+  }
+}
+
+script:pre-request {
+ bru.setVar('email','bru-'+Date.now()+'-'+Math.random().toString(16).slice(2)+'@uji.test');
+}
+
+tests {
+ test("Create", function() {
+  expect(res.getStatus()).to.equal(201);
+  bru.setVar('customerId',res.getBody().id); expect(res.getBody().cifNo).to.match(/^CIF-SIM-/);
+ });
+}

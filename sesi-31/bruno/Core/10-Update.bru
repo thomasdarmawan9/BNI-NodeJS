@@ -1,0 +1,32 @@
+meta {
+  name: Update
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/api/customers/{{customerId}}
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fullName": "Bruno Diubah",
+    "email": "{{email}}",
+    "phone": null,
+    "segment": "UMKM",
+    "branchId": 1
+  }
+}
+
+tests {
+ test("Update", function() {
+  expect(res.getStatus()).to.equal(200);
+  
+ });
+}

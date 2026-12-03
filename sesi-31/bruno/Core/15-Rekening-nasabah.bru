@@ -1,0 +1,18 @@
+meta {
+  name: Rekening nasabah
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/api/customers/1/accounts
+  body: none
+  auth: none
+}
+
+tests {
+ test("Rekening nasabah", function() {
+  expect(res.getStatus()).to.equal(200);
+  expect(res.getBody()).to.have.length(2);
+ });
+}

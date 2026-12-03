@@ -1,0 +1,18 @@
+meta {
+  name: Cabang
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/branches
+  body: none
+  auth: none
+}
+
+tests {
+ test("Cabang", function() {
+  expect(res.getStatus()).to.equal(200);
+  expect(res.getBody()).to.have.length(3);
+ });
+}

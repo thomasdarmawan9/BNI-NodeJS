@@ -1,0 +1,32 @@
+meta {
+  name: Duplicate
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/api/customers
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "fullName": "Bruno Uji",
+    "email": "{{email}}",
+    "phone": null,
+    "segment": "UMKM",
+    "branchId": 1
+  }
+}
+
+tests {
+ test("Duplicate", function() {
+  expect(res.getStatus()).to.equal(409);
+  expect(res.getBody().error.code).to.equal('DUPLICATE');
+ });
+}

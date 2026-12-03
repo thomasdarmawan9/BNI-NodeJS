@@ -4,10 +4,14 @@ on:
   push:
     paths:
       - 'sesi-30/**'
+      - 'sesi-31/**'
+      - 'sesi-32/**'
       - '.github/workflows/oracle.yml'
   pull_request:
     paths:
       - 'sesi-30/**'
+      - 'sesi-31/**'
+      - 'sesi-32/**'
       - '.github/workflows/oracle.yml'
   workflow_dispatch:
 
@@ -18,7 +22,7 @@ jobs:
   oracle:
     name: Oracle Thin integration
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     services:
       oracle:
         image: gvenzl/oracle-free:23.26.4-slim-faststart
@@ -57,3 +61,21 @@ jobs:
         run: npm --prefix sesi-30 run test:oracle
       - name: Compare ALP endpoints against Oracle
         run: npm --prefix sesi-30 run cek:lab
+      - name: Install sessions 31 and 32
+        run: |
+          npm --prefix sesi-31 ci --ignore-scripts
+          npm --prefix sesi-32 ci
+      - name: Session 31 direct SQL schema and lab
+        run: |
+          npm --prefix sesi-31 run db:reset -- --confirm=BNI_LAB
+          npm --prefix sesi-31 run db:lab -- --confirm=BNI_LAB
+      - name: Session 31 Oracle CRUD, rollback and concurrent transfers
+        run: npm --prefix sesi-31 run test:oracle
+      - name: Session 31 Bruno twice and ALP checks on Oracle
+        run: |
+          npm --prefix sesi-31 run test:bruno:oracle
+          npm --prefix sesi-31 run cek:lab:oracle
+      - name: Session 32 independent ORM schema and seed
+        run: npm --prefix sesi-32 run db:setup -- --confirm=BNI_LAB
+      - name: Session 32 Oracle relations, decimal, locking and transactions
+        run: npm --prefix sesi-32 run test:oracle

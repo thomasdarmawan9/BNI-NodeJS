@@ -1,0 +1,32 @@
+meta {
+  name: Duplicate
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/lab/products
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "sellerId": 1,
+    "sku": "SKU-{{unique}}",
+    "productName": "Uji {{unique}}",
+    "price": "15000.00",
+    "stock": 5
+  }
+}
+
+tests {
+ test("Duplicate", function() {
+  expect(res.getStatus()).to.equal(409);
+  expect(res.getBody().error.code).to.equal('DUPLICATE');
+ });
+}

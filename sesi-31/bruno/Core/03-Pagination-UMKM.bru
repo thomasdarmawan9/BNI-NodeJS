@@ -1,0 +1,18 @@
+meta {
+  name: Pagination UMKM
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/customers?page=2&pageSize=2&q=contoh&segment=UMKM
+  body: none
+  auth: none
+}
+
+tests {
+ test("Pagination UMKM", function() {
+  expect(res.getStatus()).to.equal(200);
+  expect(res.getBody().data.map(x=>x.fullName)).to.eql(['Dewi Contoh','Maya Contoh']); expect(res.getBody().total).to.equal(6);
+ });
+}

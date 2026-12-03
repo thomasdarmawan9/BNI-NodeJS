@@ -1,0 +1,31 @@
+@base = http://127.0.0.1:3032
+
+### Relasi nested
+GET {{base}}/api/customers/1
+
+### Distinct dan INNER JOIN
+GET {{base}}/api/customers?page=1&pageSize=2&hasAccounts=true
+
+### Cursor
+GET {{base}}/api/customers-cursor?pageSize=2
+
+### N+1
+GET {{base}}/api/examples/n-plus-one
+
+### Managed transfer
+POST {{base}}/api/transfers
+Content-Type: application/json
+
+{"fromAccountId":1,"toAccountId":2,"amount":"250000.00"}
+
+### Validasi email 400
+POST {{base}}/api/customers
+Content-Type: application/json
+
+{"fullName":"Nasabah Uji","email":"invalid","dailyLimit":1000000}
+
+### Optimistic lock (ulang dengan version sama akan 409)
+PUT {{base}}/api/notes/1
+Content-Type: application/json
+
+{"text":"Catatan dari VS Code","version":0}
